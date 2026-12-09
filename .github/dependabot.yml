@@ -9,3 +9,13 @@ updates:
     groups:
       github-actions:
         patterns: ["*"]
+  # The pinned build tools of publish.yaml, in .github/publish-requirements.txt.
+  - package-ecosystem: pip
+    directory: /.github
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      publish-tools:
+        patterns: ["*"]
