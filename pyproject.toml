@@ -27,11 +27,11 @@ classifiers = [
 ]
 
 dependencies = [
-    "httpx",
-    "rich",
-    "pydantic",
-    "tenacity",
-    "defusedxml",
+    "httpx>=0.28,<1",
+    "rich>=13,<15",
+    "pydantic>=2,<3",
+    "tenacity>=8,<10",
+    "defusedxml>=0.7,<1",
     "tomli>=1.1.0; python_version<'3.11'",
 ]
 

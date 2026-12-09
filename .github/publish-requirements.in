@@ -1,0 +1,6 @@
+# The tools publish.yaml installs to build the package. Pinned with checksums
+# in publish-requirements.txt; see the comment in publish.yaml to update it.
+build
+pip
+setuptools
+wheel
