@@ -23,13 +23,20 @@ jobs:
       with:
         python-version: "3.12"
 
+    # The build tools come from a file with pinned versions and checksums, so
+    # two runs with no code change install the same tools. Dependabot proposes
+    # updates. To update it by hand, from releases at least 7 days old:
+    # uv pip compile --generate-hashes --allow-unsafe --python-version 3.12
+    #   --exclude-newer <date 7 days ago>
+    #   .github/publish-requirements.in -o .github/publish-requirements.txt
+    # --require-hashes also fails the step if any package in it is not pinned.
     - name: Install build dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install build
+      run: python -m pip install --require-hashes -r .github/publish-requirements.txt
 
+    # --no-isolation: build with the pinned setuptools and wheel installed
+    # above, instead of the newest ones in a temporary environment.
     - name: Build package
-      run: python -m build
+      run: python -m build --no-isolation
 
     - name: Publish to PyPI
       uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # release/v1
